@@ -4,7 +4,9 @@ kind: product
 
 dependencies:                         # the machine's test service (DM-59); exact version -- primer.lock
   primer-blank-service:
-    repo: file:///srv/tier3/primer-blank-service.git   # tier 3 puts the service's mirror here
+    # GitHub over ssh: a real box takes it with the deploy key it mints
+    # (branch real-box, DM-104); main keeps tier 3's file:// mirror
+    repo: git@github.com:inzoddwetrust/primer-blank-service.git
     version: ">=1,<2"
     data: { profile: profile }        # form D: profile/ goes to the service, its validate checks it
 
