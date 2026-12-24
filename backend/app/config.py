@@ -5,6 +5,7 @@ missing or unknown one stops the start with its name. The seams of the
 service are measured, not refused: ``/health`` says whether they came
 (``seams.requires_satisfied``). ``PRIMER_RELEASE`` and ``PRIMER_COMMIT`` are build
 arguments the image turns into its environment (contract 3 rule 19).
+The text of an error carries no input: ``hide_input_in_errors`` (DM-396).
 """
 
 from pydantic import Field, field_validator
@@ -16,7 +17,9 @@ from app.editions import EDITIONS
 class Settings(BaseSettings):
     """The environment of the app container."""
 
-    model_config = SettingsConfigDict(populate_by_name=True, extra="ignore")
+    model_config = SettingsConfigDict(
+        populate_by_name=True, extra="ignore", hide_input_in_errors=True
+    )
 
     edition: str = Field(validation_alias="EDITION", min_length=1)
     release: str = Field(validation_alias="PRIMER_RELEASE", min_length=1)
